@@ -24,23 +24,7 @@ $$p_{\theta,T} = \text{OUTPUT} \circ (\text{TB}_\theta)^T \circ \text{EMBED}$$
 
 This means the tokens are turned into vectors, passed through the transformer block T times, and then turned back into word predictions. Each pass refines the hidden vector for every token. The paper calls these in-between states latent thoughts, because the model is reasoning silently in its vectors instead of writing out its steps as words.
 
-```mermaid
-flowchart LR
-    subgraph Standard["Standard: 24⊗1 (24 sets of weights)"]
-        direction LR
-        E1[Embed] --> A1[Layer 1] --> A2[Layer 2] --> A3["..."] --> A24[Layer 24] --> U1[Unembed]
-    end
-```
-
-```mermaid
-flowchart LR
-    subgraph Looped["Looped: 12⊗2 (12 sets of weights, used twice)"]
-        direction LR
-        E2[Embed] --> B["Block: Layers 1–12"]
-        B -- "loop again<br/>(same weights)" --> B
-        B --> U2[Unembed]
-    end
-```
+![Standard vs. looped transformer](looped_vs_standard.png)
 
 **Key technical details:**
 
