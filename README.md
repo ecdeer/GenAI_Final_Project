@@ -8,6 +8,8 @@
 
 **Interactive demo:** (https://ecdeer.github.io/GenAI_Final_Project/interactive-site/)
 
+**Introduction:** This README is a guide to the paper *Reasoning with Latent Thoughts: On the Power of Looped Transformers* (Saunshi et al., ICLR 2025). It walks through the problem the paper tackles, how looped transformers work, what the results show, and where the method falls short. It's meant to be read in order, so you can learn the paper from start to finish without needing anything else. There is also an interactive demo as a hands on tool to learn what the paper tested and how looped transformers work and perform. 
+
 **The problem:**
 
 In the past, in the development of AI, better meant bigger. Scaling was mostly written in terms of parameter count. Therefore, more weights was treated as the main determiner of capability and power. The way to make AI models smarter and better was to add more parameters. However, parameters have two roles in a transformer, they can store knowledge and they allow the model to reason. In a standard transformer, each layer in a sequential step, and every new step has a new set of weights. So, adding depth to the model means adding size. However, the paper argues that you can build depth without adding size by reusing preexisting layers. By utilizing a looped model, data travels through repeated existing layers, so that the model has depth but a smaller size. 
