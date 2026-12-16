@@ -1,4 +1,6 @@
-# Looped Transformers: Depth Without Parameters
+# Introduction
+
+This README is a guide to the paper *Reasoning with Latent Thoughts: On the Power of Looped Transformers* (Saunshi et al., ICLR 2025). It walks through the problem the paper tackles, how looped transformers work, what the results show, and where the method falls short. It's meant to be read in order, so you can learn the paper from start to finish without needing anything else. There is also an interactive demo as a hands on tool to learn what the paper tested and how looped transformers work and perform. 
 
 **Paper:** Saunshi, Dikkala, Li, Kumar & Reddi. *Reasoning with Latent Thoughts: On the Power of Looped Transformers.* ICLR 2025.
 
@@ -8,7 +10,7 @@
 
 **Interactive demo:** (https://ecdeer.github.io/GenAI_Final_Project/interactive-site/)
 
-**Introduction:** This README is a guide to the paper *Reasoning with Latent Thoughts: On the Power of Looped Transformers* (Saunshi et al., ICLR 2025). It walks through the problem the paper tackles, how looped transformers work, what the results show, and where the method falls short. It's meant to be read in order, so you can learn the paper from start to finish without needing anything else. There is also an interactive demo as a hands on tool to learn what the paper tested and how looped transformers work and perform. 
+# Looped Transformers: Depth Without Parameters
 
 **The problem:**
 
