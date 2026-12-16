@@ -78,7 +78,7 @@ Since fully sharing weights hurts how well the model predicts text, the authors 
 
 $$\mathcal{L} = \mathcal{L}_{\text{CE}} - \lambda_{\text{reg}} \cdot \frac{1}{|\mathcal{G}|}\sum_{G \in \mathcal{G}} \text{sim}\big(\text{block}_i^{G}, \text{block}_{i+1}^{G}\big)$$
 
-Because training tries to make the loss as small as possible, subtracting the similarity term pushes the blocks to become more alike. (The paper prints this equation with a plus sign, but its text makes clear the goal is higher similarity, so we write it with a minus sign. The interactive site notes the same thing.) The λ term works like a dial. When it is 0, the model trains normally. When it is large, the blocks become almost identical, which is basically a looped model. By the end of training, the blocks were about 98% similar.
+Because training tries to make the loss as small as possible, subtracting the similarity term pushes the blocks to become more alike. The λ term works like a dial. When it is 0, the model trains normally. When it is large, the blocks become almost identical, which is basically a looped model. By the end of training, the blocks were about 98% similar.
 
 To compare results fairly across different tasks, the paper measures how much of the gap between the small and big models looping is able to close:
 
@@ -124,10 +124,7 @@ Since this paper came out, researchers have mostly worked on fixing the fixed-lo
 
 (https://ecdeer.github.io/GenAI_Final_Project/interactive-site/)
 
-Try this site to learn first-hand how looped transformers work and how the paper tests them.
-
-**Start here (about 5 minutes):** the site's opening card links three core activities: **02 Loops vs. layers** (what looping is), **04 Why loops work** (why it helps), and **06 Language models** (what the paper found). The other sections go deeper and are optional.
- You can change the number of layers and loops, guess how looped models compare to standard models on the paper's real results, and see why reusing the same layers can still help a model reason.
+Try this site to learn first-hand how looped transformers work and how the paper tests them. You can change the number of layers and loops, guess how looped models compare to standard models on the paper's real results, and see why reusing the same layers can still help a model reason.
 
 
 **References in README:**
