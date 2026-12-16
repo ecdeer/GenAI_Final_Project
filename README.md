@@ -5,13 +5,13 @@
 **Video presentation:** [ADD LINK]
 **Interactive demo:** [ADD LINK]
 
-**Paper Summary:**
-
-This paper asks whether AI models need more parameters to reason better, or just more steps. The authors take a small stack of transformer layers and run the data through it multiple times, reusing the same weights each time. They find that this looped model reasons almost as well as a much deeper model, even though it has far fewer parameters. However, it is worse at memorizing facts. The paper also shows that looping lets a model do chain-of-thought style reasoning silently, inside its hidden states, instead of writing the steps out as words.
-
 **The problem:**
 
-In the past, in the development of AI, better meant bigger. Scaling was mostly written in terms of parameter count. Therefore, more weights was treated as the main determiner of capability and power. The way to make AI models smarter and better was to add more parameters. However, a transformer needs two different things. It needs parameters to store knowledge, and it needs depth, or many steps done in order, to reason. In a standard transformer, each layer is a sequential step, and every new step has a new set of weights. So, adding depth to the model means adding size. However, the paper argues that you can build depth without adding size by reusing preexisting layers. By utilizing a looped model, data travels through repeated existing layers, so that the model has depth but a smaller size. This matters because if reasoning doesn't require more parameters, smaller models that fit on phones or cheaper hardware could still reason well.
+In the past, in the development of AI, better meant bigger. Scaling was mostly written in terms of parameter count. Therefore, more weights was treated as the main determiner of capability and power. The way to make AI models smarter and better was to add more parameters. However, parameters have two roles in a transformer, they can store knowledge a they allow the model to reason. In a standard transformer, each layer in a sequential step, and every new step has a new set of weights. So, adding depth to the model means adding size. However, the paper argues that you can build depth without adding size by reusing preexisting layers. By utilizing a looped model, data travels through repeated existing layers, so that the model has depth but a smaller size. 
+
+**Earlier Approaches:**
+
+Reusing the same layers over and over isn't a new idea. The best-known early version is the Universal Transformer (Dehghani et al., 2019), which ran one transformer block repeatedly and let the model decide when to stop. Since then, people have mostly treated looping as a way to save space. If you reuse your layers, you have fewer weights to store. However, it still requires the same amount of computation. Other researchers have shown that looped models can, in principle, run simple algorithms. What hadn't been studied was whether looping makes a model better at reasoning. This paper is the first to test that systematically, including in a real language model.
 
 **Earlier Approaches:**
 
