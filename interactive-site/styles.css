@@ -365,3 +365,13 @@ details.takeaway[open] summary, details.more[open] summary { margin-bottom: 8px;
 .since p { margin: 0 0 8px; }
 .since ul { margin: 0; padding-left: 20px; }
 .since li { margin: 8px 0; font-size: 0.95rem; }
+/* ---- Start-here path ---- */
+.start { margin-top: 18px; border: 2px solid var(--violet, #5b3fd1); }
+.start-list { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 8px; }
+.start-list a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: inherit; background: rgba(91,63,214,0.06); }
+.start-list a:hover, .start-list a:focus-visible { background: rgba(91,63,214,0.14); }
+.start-num { flex: none; font-weight: 700; color: var(--violet, #5b3fd1); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.start-note { margin: 6px 0 0; font-size: 0.9rem; opacity: 0.8; }
+.core-tag { display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: #fff; background: var(--violet, #5b3fd1); }
+#navlist li.core a::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--violet); margin-left: 6px; vertical-align: middle; }
+#navlist li.core a.active::after { background: #fff; }

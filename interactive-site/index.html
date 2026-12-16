@@ -16,11 +16,11 @@
     <nav aria-label="Exhibit sections">
       <ol id="navlist">
         <li><a href="#challenge">The question</a></li>
-        <li><a href="#builder">Loops vs. layers</a></li>
+        <li class="core"><a href="#builder">Loops vs. layers</a></li>
         <li><a href="#forward">Inside a loop</a></li>
-        <li><a href="#reduction">Why loops work</a></li>
+        <li class="core"><a href="#reduction">Why loops work</a></li>
         <li><a href="#synthetic">Small tasks</a></li>
-        <li><a href="#language">Language models</a></li>
+        <li class="core"><a href="#language">Language models</a></li>
         <li><a href="#latent">Hidden thinking</a></li>
         <li><a href="#regularize">Middle ground</a></li>
         <li><a href="#discuss">Your turn</a></li>
@@ -38,7 +38,17 @@
   <p class="eyebrow">Saunshi, Dikkala, Li, Kumar &amp; Reddi · ICLR 2025</p>
   <h1>Think again<span class="accent">.</span></h1>
   <p class="lede">To reason better, does a model need <strong>more weights</strong>, or can it reuse the weights it has and just <strong>run them more times</strong>?</p>
-  <p class="lede small">This paper says: often, just run them more times. Work through the ten sections below to see why.</p>
+  <p class="lede small">This paper says: often, just run them more times.</p>
+
+  <div class="start card" aria-labelledby="startHead">
+    <p class="kicker" id="startHead">Start here · three activities, about 5 minutes</p>
+    <ol class="start-list">
+      <li><a href="#builder"><span class="start-num">02</span><span><strong>What is looping?</strong> Drag two sliders and compare what each model stores vs. runs.</span></a></li>
+      <li><a href="#reduction"><span class="start-num">04</span><span><strong>Why does it work?</strong> Guess how many loops it takes to add up 16 numbers, then check.</span></a></li>
+      <li><a href="#language"><span class="start-num">06</span><span><strong>What did the paper find?</strong> Pick the winner on each task, then reveal the real results.</span></a></li>
+    </ol>
+    <p class="start-note">The other sections go deeper and are optional. Every activity starts with a <strong>Try it</strong> line telling you what to do.</p>
+  </div>
 
   <div class="primer card">
     <p class="kicker">Three ideas you need</p>
@@ -76,7 +86,8 @@
 </section>
 
 <!-- ============================================================ 2. BUILDER -->
-<section id="builder" class="exhibit">
+<section id="builder" class="exhibit core">
+  <p class="core-tag">Start here · 1 of 3</p>
   <header class="ex-head">
     <p class="ex-num">02</p>
     <div>
@@ -166,7 +177,8 @@
 </section>
 
 <!-- ============================================================ 4. REDUCTION -->
-<section id="reduction" class="exhibit">
+<section id="reduction" class="exhibit core">
+  <p class="core-tag">Start here · 2 of 3</p>
   <header class="ex-head">
     <p class="ex-num">04</p>
     <div>
@@ -241,7 +253,8 @@
 </section>
 
 <!-- ============================================================ 6. LANGUAGE MODELS -->
-<section id="language" class="exhibit">
+<section id="language" class="exhibit core">
+  <p class="core-tag">Start here · 3 of 3</p>
   <header class="ex-head">
     <p class="ex-num">06</p>
     <div>
@@ -366,7 +379,7 @@
     <p>With blocks of k = 4 layers and λ = 10, reasoning scores rose (math 29.3 → 36.4) while text prediction held steady. The model gets the reasoning boost <em>without</em> the looped model's perplexity cost, but it also saves no memory.</p>
   </details>
   <details class="more"><summary>Go deeper</summary>
-    <p>The real regularizer (Section 4, Equation 3) compares each weight matrix with the matching matrix k layers later, using cosine similarity, and adds λ × that term to the loss. After training, block-to-block similarity was about 0.98 (Figure 3). Equation 3 is printed with a plus sign, but the text makes clear the goal is <em>higher</em> similarity. Not every setting helped: with k = 4 and λ = 1, reasoning primitives dropped from 47.5 to 42.5. The demo minimizes the toy penalty λ·(1 − cos θ) with one gradient step per click: θ ← θ − 0.05·λ·sin θ.</p>
+    <p>The real regularizer (Section 4, Equation 3) compares each weight matrix with the matching matrix k layers later, using cosine similarity, and subtracts λ × that similarity from the training loss, so lowering the loss means making the blocks more alike. This is the form our README uses. After training, block-to-block similarity was about 0.98 (Figure 3). The paper prints Equation 3 with a plus sign, but its text makes clear the goal is <em>higher</em> similarity, so the minus sign is the intended reading. Not every setting helped: with k = 4 and λ = 1, reasoning primitives dropped from 47.5 to 42.5. The demo minimizes the toy penalty λ·(1 − cos θ) with one gradient step per click: θ ← θ − 0.05·λ·sin θ.</p>
   </details>
 </section>
 
