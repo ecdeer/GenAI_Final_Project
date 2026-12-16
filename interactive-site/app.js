@@ -39,7 +39,7 @@
       .join("")}</div>`;
   }
 
-  /* ================================================================== 01 CHALLENGE */
+  /* ================================================================== 01 LOOPS VS. LAYERS: the opening question */
   (function challenge() {
     const opts = [
       { id: "a", title: "Small model", k: 4, L: 1, desc: "4 layers, run once" },
@@ -91,7 +91,7 @@
     });
   })();
 
-  /* ================================================================== 02 BUILDER */
+  /* ================================================================== 01 LOOPS VS. LAYERS: builder */
   (function builder() {
     const S = { k: 4, L: 3, s: 0, timer: null };
     const kS = $("#kSlider"), LS = $("#LSlider");
@@ -156,7 +156,7 @@
     render();
   })();
 
-  /* ================================================================== 03 FORWARD PASS
+  /* ================================================================== 02 FORWARD PASS
    * A genuine (tiny, untrained) pre-norm transformer block, computed in the browser. */
   (function forwardPass() {
     const D = 8, DFF = 16, L = 3;
@@ -326,7 +326,7 @@
     render();
   })();
 
-  /* ================================================================== 04 REDUCTION GAME */
+  /* ================================================================== 03 REDUCTION GAME */
   (function reduction() {
     const S = { n: 8, rows: [], r: 0, predicted: null };
     const done = () => S.rows[S.r].length === 1;
@@ -418,7 +418,7 @@
     newGame();
   })();
 
-  /* ================================================================== 05 SYNTHETIC (Table 1)
+  /* ================================================================== 04A SMALL PUZZLES (Table 1)
    * The 1-layer model is "looped" step by step; the deep model is the fixed reference. */
   (function synthetic() {
     const SEQ = { addition: ["1x1", "1x12"], phop: ["1x1", "1x6"], igsm: ["1x1", "1x2", "1x4", "1x8"] };
@@ -491,7 +491,7 @@
     render();
   })();
 
-  /* ================================================================== 06 LANGUAGE MODELS (Table 2)
+  /* ================================================================== 04B LANGUAGE MODELS (Table 2)
    * The learner predicts big vs. looped for each category; the small model appears only in the reveal. */
   (function language() {
     const T = R.table2;
@@ -551,114 +551,7 @@
     render();
   })();
 
-  /* ================================================================== 07 TWO WAYS TO THINK (illustration) */
-  (function latent() {
-    const Q = ["23", "+", "48", "+", "17", "+", "12", "="];
-    const COT = ["23+48=71", "71+17=88", "88+12=100"];
-    const STEPS = 3;
-    const S = { s: 0, fresh: false };
-
-    // deterministic pseudo-random values for the ILLUSTRATIVE vectors
-    function vals(key) {
-      let h = 2166136261;
-      for (const c of key) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
-      return range(5).map(() => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 2000) / 1000 - 1; });
-    }
-    const col = (v) => (v >= 0 ? `rgba(27,138,138,${(0.15 + 0.85 * v).toFixed(2)})` : `rgba(194,119,43,${(0.15 + 0.85 * -v).toFixed(2)})`);
-    const vecHTML = (key) => `<span class="vec" aria-hidden="true">${vals(key).map((v) => `<i style="background:${col(v)}"></i>`).join("")}</span>`;
-    const tok = (text, cls, key) => `<span class="tok ${cls}" title="${text}">${vecHTML(key)}<span>${text}</span></span>`;
-
-    function render() {
-      const s = S.s;
-      // CoT: earlier positions never change (causal attention); each step appends one new token
-      let cot = Q.map((t, i) => tok(t, "", `q${i}${t}`))
-        .concat(COT.slice(0, s).map((t, i) => tok(t, `thought${S.fresh && i === s - 1 ? " fresh" : ""}`, `c${i}${t}`)));
-      if (s === STEPS) cot.push('<span class="tok answer fresh"><span>→ 100</span></span>');
-      $("#ltCot").innerHTML = cot.join("");
-      $("#ltCotMeters").innerHTML = `<span>Passes: <strong>${s}</strong></span><span>Length: <strong>${Q.length + s}</strong> tokens</span>`;
-
-      // Looped: fixed sequence; every pass updates every position's vector
-      let loop = Q.map((t, i) => tok(t, S.fresh ? "pulse" : "", `l${s}p${i}${t}`));
-      if (s === STEPS) loop.push('<span class="tok answer fresh"><span>→ 100</span></span>');
-      $("#ltLoop").innerHTML = loop.join("");
-      $("#ltLoopMeters").innerHTML = `<span>Passes: <strong>${s}</strong></span><span>Length: <strong>${Q.length}</strong> tokens</span>`;
-
-      let msg;
-      if (s === 0) msg = "Both start with the same 8 question tokens. Each token carries a vector (the small colored column) that the model works with.";
-      else {
-        msg = `<strong>Step ${s}.</strong> Chain-of-thought wrote one new token, “${COT[s - 1]}”, so its sequence grew to ${Q.length + s}. Its old vectors stayed the same. The looped model ran its block again and <strong>updated all 8 vectors</strong>, while its length stayed at 8.`;
-        if (s === STEPS) msg += " Both reach the answer, 100: one by writing its steps, the other by keeping them hidden.";
-      }
-      $("#ltNarrate").innerHTML = msg;
-      $("#ltStep").disabled = s >= STEPS;
-      S.fresh = false;
-    }
-
-    $("#ltStep").addEventListener("click", () => { if (S.s < STEPS) { S.s++; S.fresh = true; render(); } });
-    $("#ltReset").addEventListener("click", () => { S.s = 0; render(); });
-    render();
-  })();
-
-  /* ================================================================== 08 REGULARIZATION */
-  (function regularize() {
-    const START = 70;
-    const S = { angle: START, lambda: 1, last: null };
-    const BASE = 20; // degrees, direction of block 1
-    const svg = $("#regSvg");
-    const pt = (deg, r) => [r * Math.cos((deg * Math.PI) / 180), -r * Math.sin((deg * Math.PI) / 180)];
-
-    function render() {
-      const a = BASE, b = BASE + S.angle;
-      const [ax, ay] = pt(a, 95), [bx, by] = pt(b, 95);
-      const [m1x, m1y] = pt(a, 34), [m2x, m2y] = pt(b, 34);
-      const [lx, ly] = pt(BASE + S.angle / 2, 50);
-      const cos = Math.cos((S.angle * Math.PI) / 180);
-      svg.innerHTML = `<title id="regSvgTitle">Two weight vectors ${S.angle.toFixed(0)} degrees apart, similarity ${cos.toFixed(2)}.</title>
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
-        <circle r="100" fill="none" stroke="#ddd5c8" stroke-dasharray="3 4"/>
-        <path d="M ${m1x} ${m1y} A 34 34 0 0 0 ${m2x} ${m2y}" fill="none" stroke="#7a7486" stroke-width="1.5"/>
-        <text x="${lx}" y="${ly}" font-size="11" text-anchor="middle" fill="#4a4558">${S.angle.toFixed(0)}°</text>
-        <line x1="0" y1="0" x2="${ax}" y2="${ay}" stroke="#2f8f8a" stroke-width="4" marker-end="url(#ah)"/>
-        <line x1="0" y1="0" x2="${bx}" y2="${by}" stroke="#c48a2c" stroke-width="4" marker-end="url(#ah)"/>
-        <text x="${ax * 1.08}" y="${ay * 1.08 + 16}" font-size="11" fill="#2f8f8a" text-anchor="${ax >= 0 ? "start" : "end"}">block 1</text>
-        <text x="${bx * 1.08}" y="${by * 1.08 - 8}" font-size="11" fill="#c48a2c" text-anchor="${bx >= 0 ? "start" : "end"}">block 2</text>`;
-
-      $("#regLambdaOut").textContent = S.lambda;
-      $("#regReadout").innerHTML = `<dt>Similarity (cosine)</dt><dd>${cos.toFixed(2)} <span class="muted">· 1.00 = same direction</span></dd>
-        <dt>Blocks stored</dt><dd>2 <span class="muted">· nudging saves no memory</span></dd>`;
-
-      let msg;
-      if (S.last === null) msg = "The two blocks start out pointing in different directions, because they learned different things.";
-      else if (S.lambda === 0) msg = "With <strong>λ = 0</strong> there's no nudge, so nothing changes. That's ordinary training.";
-      else if (cos > 0.98) msg = "They now point almost the same way, like a looped model, but they're still <strong>two separate blocks</strong> that can differ slightly.";
-      else msg = `The nudge turned block 2 by <strong>${S.last.toFixed(1)}°</strong> toward block 1. A bigger λ gives a bigger nudge.`;
-      $("#regNarrate").innerHTML = msg;
-
-      const zone = S.lambda === 0 ? 0 : S.angle < 0.5 ? 2 : 1;
-      $$(".spec-cell").forEach((c) => c.classList.toggle("on", +c.dataset.zone === zone));
-    }
-
-    $("#regLambda").addEventListener("input", (e) => { S.lambda = +e.target.value; render(); });
-    $("#regStep").addEventListener("click", () => {
-      const th = (S.angle * Math.PI) / 180;
-      const nextAngle = Math.max(0, ((th - 0.05 * S.lambda * Math.sin(th)) * 180) / Math.PI);
-      S.last = S.angle - nextAngle;
-      S.angle = nextAngle;
-      render();
-    });
-    $("#regReset").addEventListener("click", () => { S.angle = START; S.lambda = 1; S.last = null; $("#regLambda").value = 1; render(); });
-    render();
-
-    // Table 3
-    const rows = R.table3.rows, base = rows[0];
-    const keys = ["ppl", "closed", "open", "math", "all", "prim"];
-    $("#t3Table tbody").innerHTML = rows.map((r, i) => `<tr class="${r.highlight ? "hl" : ""}"><th scope="row">${r.label}</th>${keys.map((k) => {
-      const better = i > 0 && (k === "ppl" ? r[k] < base[k] : r[k] > base[k]);
-      return `<td class="${better ? "better" : ""}">${k === "ppl" ? r[k].toFixed(2) : r[k].toFixed(1)}</td>`;
-    }).join("")}</tr>`).join("");
-  })();
-
-  /* ================================================================== 09 DISCUSSION */
+  /* ================================================================== 05 DISCUSSION */
   (function discuss() {
     let timer = null, left = 0;
     const btn = $("#discTimer"), clock = $("#discClock");

@@ -15,16 +15,11 @@
     <a class="brand" href="#top">Think again<span aria-hidden="true">.</span></a>
     <nav aria-label="Exhibit sections">
       <ol id="navlist">
-        <li><a href="#challenge">The question</a></li>
-        <li class="core"><a href="#builder">Loops vs. layers</a></li>
+        <li><a href="#builder">Loops vs. layers</a></li>
         <li><a href="#forward">Inside a loop</a></li>
-        <li class="core"><a href="#reduction">Why loops work</a></li>
-        <li><a href="#synthetic">Small tasks</a></li>
-        <li class="core"><a href="#language">Language models</a></li>
-        <li><a href="#latent">Hidden thinking</a></li>
-        <li><a href="#regularize">Middle ground</a></li>
+        <li><a href="#reduction">Why loops work</a></li>
+        <li><a href="#results">What the paper found</a></li>
         <li><a href="#discuss">Your turn</a></li>
-        <li><a href="#critique">Limits &amp; now</a></li>
       </ol>
     </nav>
   </div>
@@ -38,17 +33,7 @@
   <p class="eyebrow">Saunshi, Dikkala, Li, Kumar &amp; Reddi · ICLR 2025</p>
   <h1>Think again<span class="accent">.</span></h1>
   <p class="lede">To reason better, does a model need <strong>more weights</strong>, or can it reuse the weights it has and just <strong>run them more times</strong>?</p>
-  <p class="lede small">This paper says: often, just run them more times.</p>
-
-  <div class="start card" aria-labelledby="startHead">
-    <p class="kicker" id="startHead">Start here · three activities, about 5 minutes</p>
-    <ol class="start-list">
-      <li><a href="#builder"><span class="start-num">02</span><span><strong>What is looping?</strong> Drag two sliders and compare what each model stores vs. runs.</span></a></li>
-      <li><a href="#reduction"><span class="start-num">04</span><span><strong>Why does it work?</strong> Guess how many loops it takes to add up 16 numbers, then check.</span></a></li>
-      <li><a href="#language"><span class="start-num">06</span><span><strong>What did the paper find?</strong> Pick the winner on each task, then reveal the real results.</span></a></li>
-    </ol>
-    <p class="start-note">The other sections go deeper and are optional. Every activity starts with a <strong>Try it</strong> line telling you what to do.</p>
-  </div>
+  <p class="lede small">This paper says: often, just run them more times. Five short activities show why.</p>
 
   <div class="primer card">
     <p class="kicker">Three ideas you need</p>
@@ -58,19 +43,19 @@
       <dt>(k ⊗ L)</dt><dd><strong>k</strong> layers, looped <strong>L</strong> times. It stores k layers but runs k × L of them.</dd>
     </dl>
     <p class="swatch-note"><span class="swatch shared"></span> Violet means a <strong>reused</strong> layer. <span class="swatch indep"></span> Other colors mean <strong>separate</strong> layers.
-      Each section's tag says whether it shows a <span class="badge pub">Published result</span> from the paper, a <span class="badge math">Math demo</span> (real arithmetic), an <span class="badge illus">Illustration</span> (a picture, not real model data), or a <span class="badge hypo">Hypothetical</span> scenario.</p>
+      Each section's tag says whether it shows a <span class="badge pub">Published result</span> from the paper, a <span class="badge math">Math demo</span> (real arithmetic, computed live), or a <span class="badge hypo">Hypothetical</span> scenario.</p>
   </div>
 </section>
 
-<!-- ============================================================ 1. CHALLENGE -->
-<section id="challenge" class="exhibit">
+<!-- ============================================================ 1. LOOPS VS LAYERS -->
+<section id="builder" class="exhibit">
   <header class="ex-head">
     <p class="ex-num">01</p>
     <div>
-      <h2>Same budget, more thinking?</h2>
+      <h2>Layers stored vs. layers run</h2>
       <p class="ex-sub">Your chip can store only <strong>4 layers</strong>, but the task needs <strong>12 layers' worth</strong> of work. Which design fits?</p>
     </div>
-    <span class="badge hypo">Hypothetical</span>
+    <span class="badge math">Math demo</span>
   </header>
 
   <div class="choice-grid" id="challengeChoices" role="group" aria-label="Choose an architecture"></div>
@@ -83,19 +68,8 @@
     <p>“Many reasoning problems require depth but not necessarily parameters. That is, they can be solved via looped models.”</p>
     <cite>Claim 1, Section 1</cite>
   </blockquote>
-</section>
 
-<!-- ============================================================ 2. BUILDER -->
-<section id="builder" class="exhibit core">
-  <p class="core-tag">Start here · 1 of 3</p>
-  <header class="ex-head">
-    <p class="ex-num">02</p>
-    <div>
-      <h2>Layers stored vs. layers run</h2>
-      <p class="ex-sub">A looped model stores as little as a small model but does as much work as a deep one.</p>
-    </div>
-    <span class="badge math">Math demo</span>
-  </header>
+  <h3 class="sub-head">Now build one</h3>
   <p class="try"><strong>Try it:</strong> press <em>Run</em> and watch the violet blocks repeat. Then drag <strong>L</strong> up: the work grows, but the stored weights don't.</p>
 
   <div class="controls card">
@@ -127,7 +101,7 @@
 <!-- ============================================================ 3. FORWARD PASS -->
 <section id="forward" class="exhibit">
   <header class="ex-head">
-    <p class="ex-num">03</p>
+    <p class="ex-num">02</p>
     <div>
       <h2>Inside one forward pass</h2>
       <p class="ex-sub">Each loop changes the hidden state <em>h</em>. The weights stay exactly the same.</p>
@@ -172,15 +146,14 @@
     <p>The only code difference is <code>shared_block</code> vs. <code>layers[t]</code>. The same weights, applied to a new input, give a new result. That's why looping adds computation without adding weights.</p>
   </details>
   <details class="more"><summary>Go deeper</summary>
-    <p>This is a real transformer block computed in your browser: pre-norm, single-head causal attention, a GELU feed-forward layer, and residual connections. Its weights are random and untrained, so the numbers carry no meaning. Formally (Definition 5.2), a looped model is p = OUTPUT ∘ (TB)<sup>L</sup> ∘ EMBED, meaning the block TB is applied L times. The documented Python version is <code>code/looped_transformer.py</code>.</p>
+    <p>This is a real transformer block computed in your browser: pre-norm, single-head causal attention, a GELU feed-forward layer, and residual connections. Its weights are random and untrained, so the numbers carry no meaning. Formally (Definition 5.2), a looped model is p = OUTPUT ∘ (TB)<sup>L</sup> ∘ EMBED, meaning the block TB is applied L times. The documented Python version is <a href="code/looped_transformer.py"><code>code/looped_transformer.py</code></a>.</p>
   </details>
 </section>
 
 <!-- ============================================================ 4. REDUCTION -->
-<section id="reduction" class="exhibit core">
-  <p class="core-tag">Start here · 2 of 3</p>
+<section id="reduction" class="exhibit">
   <header class="ex-head">
-    <p class="ex-num">04</p>
+    <p class="ex-num">03</p>
     <div>
       <h2>Why loops help: one rule, repeated</h2>
       <p class="ex-sub">Add a list of numbers using one rule: <strong>add each neighboring pair</strong>. Repeat until one number is left.</p>
@@ -229,16 +202,19 @@
   </details>
 </section>
 
-<!-- ============================================================ 5. SYNTHETIC RESULTS -->
-<section id="synthetic" class="exhibit">
+<!-- ============================================================ 4. WHAT THE PAPER FOUND -->
+<section id="results" class="exhibit">
   <header class="ex-head">
-    <p class="ex-num">05</p>
+    <p class="ex-num">04</p>
     <div>
-      <h2>Small tasks: does looping work?</h2>
-      <p class="ex-sub">The paper trained a <strong>1-layer</strong> model and a <strong>deep</strong> model on three reasoning puzzles. Can looping the 1-layer model catch up?</p>
+      <h2>What the paper found</h2>
+      <p class="ex-sub">Two tests: small reasoning puzzles first, then real language models. Predict each result before you see it.</p>
     </div>
-    <span class="badge pub">Published result · Table 1</span>
+    <span class="badge pub">Published result · Tables 1–2</span>
   </header>
+
+  <div id="synthetic" class="part">
+  <h3 class="sub-head"><span class="part-letter">A</span> Small puzzles: can a looped 1-layer model catch up to a deep one?</h3>
   <p class="try"><strong>Try it:</strong> make a prediction, then press <em>Loop it</em> and watch the 1-layer model's score.</p>
 
   <div class="tabs" role="tablist" aria-label="Task">
@@ -250,19 +226,10 @@
   <details class="more"><summary>Go deeper: what are these tasks?</summary>
     <p><strong>Addition:</strong> add 32 three-digit numbers, with no written steps. <strong>p-hop:</strong> find a letter, jump to what follows it, and repeat p times (here p = 32, in a 256-letter sequence). <strong>Math puzzles (i-GSM):</strong> synthetic grade-school problems built as a graph of arithmetic steps, mod 7. Each model is trained on its task from scratch (Section 2.1).</p>
   </details>
-</section>
+  </div>
 
-<!-- ============================================================ 6. LANGUAGE MODELS -->
-<section id="language" class="exhibit core">
-  <p class="core-tag">Start here · 3 of 3</p>
-  <header class="ex-head">
-    <p class="ex-num">06</p>
-    <div>
-      <h2>Real language models: who wins?</h2>
-      <p class="ex-sub">A <strong>big</strong> 24-layer model against a <strong>looped</strong> model that stores fewer layers but runs 24. For each category, who scores higher?</p>
-    </div>
-    <span class="badge pub">Published result · Table 2</span>
-  </header>
+  <div id="language" class="part">
+  <h3 class="sub-head"><span class="part-letter">B</span> Language models: a big 24-layer model vs. a looped model that stores fewer layers but runs 24</h3>
   <p class="try"><strong>Try it:</strong> pick big or looped in each card, then reveal. Watch the first card closely.</p>
 
   <div class="tabs" role="tablist" aria-label="Layers the looped model stores">
@@ -280,113 +247,13 @@
   <details class="more"><summary>Go deeper</summary>
     <p>All models were trained on 250B tokens of the Pile, with the big model at about 1B parameters. Scores are averages over each category's tasks (4–6 tasks each). <strong>% of the gap</strong> (Equation 1) = (looped − small) ÷ (big − small) × 100, where “small” is a k-layer model run once. 0% means looping didn't help, 100% means it matched the big model, and over 100% means it beat it. The paper's percentages come from unrounded scores, so recomputing them from this table can differ slightly.</p>
   </details>
-</section>
-
-<!-- ============================================================ 7. LATENT THOUGHTS -->
-<section id="latent" class="exhibit">
-  <header class="ex-head">
-    <p class="ex-num">07</p>
-    <div>
-      <h2>Thinking without writing it down</h2>
-      <p class="ex-sub">Chain-of-thought writes each step as a new token. A looped model updates its hidden vectors instead.</p>
-    </div>
-    <span class="badge illus">Illustration</span>
-  </header>
-  <p class="try"><strong>Try it:</strong> press <em>Next step</em>. Compare the length of each sequence, and which vectors change.</p>
-
-  <div class="split">
-    <div class="card side">
-      <p class="kicker">Chain-of-thought</p>
-      <div id="ltCot" class="seq"></div>
-      <div class="meters" id="ltCotMeters"></div>
-    </div>
-    <div class="card side">
-      <p class="kicker">Looped model</p>
-      <div id="ltLoop" class="seq"></div>
-      <div class="meters" id="ltLoopMeters"></div>
-    </div>
   </div>
-  <div class="buttons">
-    <button class="btn" id="ltStep">Next step</button>
-    <button class="btn ghost" id="ltReset">Reset</button>
-  </div>
-  <p id="ltNarrate" class="narrate" aria-live="polite"></p>
-
-  <details class="takeaway"><summary>Key takeaway</summary>
-    <p>Chain-of-thought is like a loop that adds <strong>one token</strong> per pass. A looped model can update <strong>every position</strong> per pass, without making the text longer. The paper calls these hidden updates <em>latent thoughts</em>.</p>
-  </details>
-  <details class="more"><summary>Go deeper</summary>
-    <p>The vectors here are made up to show <em>which</em> positions change. They aren't real activations, and the answer is just the correct sum. Theorem 5.4 proves that a looped transformer can exactly simulate m chain-of-thought steps with m loops. The construction appends m placeholder tokens and uses a somewhat wider model. A trained looped model isn't guaranteed to reason this way.</p>
-  </details>
-</section>
-
-<!-- ============================================================ 8. REGULARIZATION -->
-<section id="regularize" class="exhibit">
-  <header class="ex-head">
-    <p class="ex-num">08</p>
-    <div>
-      <h2>A middle ground: almost-looped</h2>
-      <p class="ex-sub">Keep every layer separate, but nudge neighboring blocks to look alike. That keeps full capacity while borrowing the looped model's strengths.</p>
-    </div>
-    <span class="badge math">Math demo</span>
-  </header>
-  <p class="try"><strong>Try it:</strong> each arrow stands for one block's weights. Press <em>Nudge</em> a few times, then try a bigger λ.</p>
-
-  <div class="spectrum" id="spectrum">
-    <div class="spec-cell" data-zone="0">
-      <div class="spec-blocks"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
-      <p><strong>Separate</strong><br>λ = 0</p>
-    </div>
-    <div class="spec-cell" data-zone="1">
-      <div class="spec-blocks"><i class="v0"></i><i class="v1"></i><i class="v2"></i><i class="v3"></i></div>
-      <p><strong>Almost looped</strong><br>λ &gt; 0: separate but similar</p>
-    </div>
-    <div class="spec-cell" data-zone="2">
-      <div class="spec-blocks"><i class="sv"></i><i class="sv"></i><i class="sv"></i><i class="sv"></i></div>
-      <p><strong>Fully looped</strong><br>identical</p>
-    </div>
-  </div>
-
-  <div class="reg-grid">
-    <div class="card">
-      <svg id="regSvg" viewBox="-160 -125 320 250" role="img" aria-labelledby="regSvgTitle">
-        <title id="regSvgTitle">Two weight vectors drawn on a circle. The angle between them sets their cosine similarity.</title>
-      </svg>
-    </div>
-    <div class="card">
-      <div class="control">
-        <label for="regLambda">λ, nudge strength: <output id="regLambdaOut">1</output></label>
-        <input type="range" id="regLambda" min="0" max="10" step="1" value="1">
-      </div>
-      <dl class="readout" id="regReadout"></dl>
-      <div class="buttons">
-        <button class="btn" id="regStep">Nudge</button>
-        <button class="btn ghost" id="regReset">Reset</button>
-      </div>
-      <p id="regNarrate" class="narrate" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <div class="table-wrap">
-    <table class="data" id="t3Table">
-      <caption>Result (Table 3): a 24-layer model with and without the nudge. Green = better than no nudge (lower is better for perplexity).</caption>
-      <thead><tr><th scope="col">Setup</th><th scope="col">Perplexity ↓</th><th scope="col">Closed QA</th><th scope="col">Open QA</th><th scope="col">Math</th><th scope="col">All tasks</th><th scope="col">Primitives</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-
-  <details class="takeaway"><summary>Key takeaway</summary>
-    <p>With blocks of k = 4 layers and λ = 10, reasoning scores rose (math 29.3 → 36.4) while text prediction held steady. The model gets the reasoning boost <em>without</em> the looped model's perplexity cost, but it also saves no memory.</p>
-  </details>
-  <details class="more"><summary>Go deeper</summary>
-    <p>The real regularizer (Section 4, Equation 3) compares each weight matrix with the matching matrix k layers later, using cosine similarity, and subtracts λ × that similarity from the training loss, so lowering the loss means making the blocks more alike. This is the form our README uses. After training, block-to-block similarity was about 0.98 (Figure 3). The paper prints Equation 3 with a plus sign, but its text makes clear the goal is <em>higher</em> similarity, so the minus sign is the intended reading. Not every setting helped: with k = 4 and λ = 1, reasoning primitives dropped from 47.5 to 42.5. The demo minimizes the toy penalty λ·(1 − cos θ) with one gradient step per click: θ ← θ − 0.05·λ·sin θ.</p>
-  </details>
 </section>
 
 <!-- ============================================================ 9. DISCUSSION -->
 <section id="discuss" class="exhibit">
   <header class="ex-head">
-    <p class="ex-num">09</p>
+    <p class="ex-num">05</p>
     <div>
       <h2>Your turn: when should a model stop looping?</h2>
       <p class="ex-sub">Think it through. There's no single fact to look up.</p>
@@ -409,7 +276,7 @@
     <span id="discClock" class="clock" aria-live="polite"></span>
     <button class="btn ghost" id="discReveal" aria-expanded="false" aria-controls="discAnswer">Reveal answer</button>
   </div>
-  <p class="hint">Hint: in Section 06, which categories gained the most from looping, and which barely moved?</p>
+  <p class="hint">Hint: in Section 04B, which categories gained the most from looping, and which barely moved?</p>
 
   <div id="discAnswer" class="card answer" hidden>
     <div class="tradeoffs">
@@ -419,58 +286,16 @@
     </div>
     <div class="proposed">
       <p class="kicker">Our answer</p>
-      <p><strong>C, with a maximum set by the time limit</strong>, trained with varied loop counts so it works at any depth up to that cap. Facts should stop early and reasoning should use more loops. Adaptive stopping is a future direction (Section 6) that this paper doesn't test.</p>
+      <p><strong>C, with a maximum set by the time limit</strong>, trained with varied loop counts so it works at any depth up to that cap. Facts should stop early and reasoning should use more loops. The paper lists adaptive stopping as future work (its Section 6). Follow-up work, including Mixture-of-Recursions and Ouro (2025), went in this direction.</p>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ 10. CRITIQUE + TIMELINE -->
-<section id="critique" class="exhibit">
-  <header class="ex-head">
-    <p class="ex-num">10</p>
-    <div>
-      <h2>Limits, and what came next</h2>
-      <p class="ex-sub">What the paper shows well, what it leaves open, and where it fits.</p>
-    </div>
-  </header>
-
-  <div class="critique-grid">
-    <div class="card"><h3>Strong points</h3>
-      <ul>
-        <li><strong>Fair comparisons:</strong> every looped model is tested against one with the same weights and one with the same compute (Tables 1–2).</li>
-        <li><strong>Consistent:</strong> holds across four model sizes at the 1B scale.</li>
-        <li><strong>Backed by theory:</strong> ⌈log₂ n⌉ loops suffice for group composition, and ⌊log₂ p⌋ + 2 for p-hop, matching the best known depth (Section 5).</li>
-      </ul></div>
-    <div class="card"><h3>Open questions</h3>
-      <ul>
-        <li>Looped models are <strong>worse at predicting text</strong> and recalling facts.</li>
-        <li>Each loop count was a separately trained model. It's untested whether one model works at different loop counts.</li>
-        <li>Same compute isn't same speed, and no timing or memory-bandwidth numbers are reported.</li>
-        <li>The “% gap” metric inflates when the gap is tiny: 282% for math at k = 12 comes from a 2.6-point gap.</li>
-        <li>“Reasoning” means a chosen set of tasks. The authors say multimodal and common-sense reasoning are untested.</li>
-      </ul></div>
-  </div>
-
-  <h3 class="tl-head">Timeline</h3>
-  <ol class="timeline">
-    <li><span class="tl-year">2019</span><div><strong>Universal Transformers</strong> (Dehghani et al., ICLR 2019): shared layers plus adaptive stopping.</div></li>
-    <li><span class="tl-year">2019</span><div><strong>Deep Equilibrium Models</strong> (Bai, Kolter &amp; Koltun, NeurIPS 2019): repeat one layer until the output settles.</div></li>
-    <li><span class="tl-year">2020</span><div><strong>ALBERT</strong> (Lan et al., ICLR 2020): sharing layers to save memory.</div></li>
-    <li><span class="tl-year">2023</span><div><strong>Looped Transformers as Programmable Computers</strong> (Giannou et al., ICML 2023): looping can run programs.</div></li>
-    <li class="tl-main"><span class="tl-year">2025</span><div><strong>This paper</strong> (ICLR 2025): looping as a tool for <em>reasoning</em>.</div></li>
-  </ol>
-
-  <h3 class="tl-head">Advancements since this paper</h3>
-  <div class="card since">
-    <p>Most follow-up work targets the <strong>fixed-loop problem</strong>: every input gets the same number of loops.</p>
-    <ul>
-      <li><strong>Mixture-of-Recursions</strong> (Bae et al., 2025): each token decides how many loops it needs. Harder words get more thinking time, and easier words exit early.</li>
-      <li><strong>Ouro</strong> (Zhu et al., 2025): scaled looping to 7.7 trillion training tokens and added early stopping on easy inputs. Its 1.4B and 2.6B models performed like standard models up to 12B in size.</li>
-      <li><strong>What it means:</strong> the paper's main idea holds up at much larger scale, and the field is moving toward letting the model decide for itself how long to think. That's option C from Section 09.</li>
-    </ul>
-  </div>
-
+<!-- ============================================================ CLOSING -->
+<section id="more" class="closing">
   <div class="card refs">
+    <p class="kicker">Want the rest?</p>
+    <p>The paper's limits, our critique, follow-up work since 2025, and full references are in our <a href="https://github.com/ecdeer/GenAI_Final_Project#readme">project README</a>.</p>
     <p class="kicker">Paper</p>
     <p id="citation"></p>
   </div>
