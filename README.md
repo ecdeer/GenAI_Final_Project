@@ -46,6 +46,7 @@ flowchart TB
     style L6 fill:#C55A11,color:#fff
     style A fill:#1F4E79,color:#fff
     style B fill:#2E75B6,color:#fff
+```
 
 **Key technical details:**
 
