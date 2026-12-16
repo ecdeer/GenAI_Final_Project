@@ -80,14 +80,6 @@ A score of 0% means looping didn't help at all, and 100% means it fully matched 
 
 First, the authors tested looping on simple reasoning tasks that need multiple steps done in order. In addition (adding up to 32 three-digit numbers), a 2-layer model only scored 49.3/38.8. However, when those same 2 layers were looped six times (2⊗6), the score jumped to 99.7/99.5. Even a single layer looped twelve times (1⊗12) scored 99.9/99.6, which is almost the same as a full 12-layer model (100/100) with one-twelfth of the parameters. In p-hop induction, the model has to follow a chain of clues through the text, like a scavenger hunt, where each step depends on the last one. One layer by itself was basically guessing (48.9/49.0), but looping it six times (1⊗6) brought it to 99.9/99.5. On i-GSM, a set of multi-step math problems, a single layer looped eight times (1⊗8) scored 73.2, which exactly matched an 8-layer model.
 
-Next, the authors trained real language models on the Pile dataset and compared them to a 24-layer baseline. Here the results showed a clear tradeoff.
-
-| Model | Perplexity ↓ | Closed-book QA ↑ | Open-book QA ↑ | Math ↑ | Reasoning primitives ↑ |
-|---|---|---|---|---|---|
-| 24⊗1 (baseline) | 7.40 | 11.2 | 33.9 | 29.3 | 47.5 |
-| 12⊗2 (looped) | 7.90 | — | — | **34.3** | 51.2 |
-| 4⊗6 (looped) | 8.79 | 6.7 | 26.2 | 24.8 | **56.9** |
-
 The looped models were slightly worse at predicting text and worse at closed-book QA, which tests memorized facts like trivia (6.7 vs. 11.2). This makes sense, because facts are stored in weights and the looped models have fewer weights. However, they were better at reasoning. The 12⊗2 model scored 34.3 on math compared to the baseline's 29.3, with only half the weights. The 4⊗6 model scored 56.9 on reasoning tasks compared to 47.5, with only one-sixth of the weights. For reasoning, the 12⊗2 model closed 131% of the gap, meaning it actually beat the bigger model.
 
 To show that looped models aren't just worse models, the authors compared them at points in training where both models were equally good at predicting text. At those points, both models memorized facts equally well, but the looped models were consistently better at open-book QA and math. This shows that looping creates an inductive bias toward reasoning, meaning the structure of the model itself pushes it to get better at reasoning.
