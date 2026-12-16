@@ -3,7 +3,7 @@
 **Paper:** Saunshi, Dikkala, Li, Kumar & Reddi. *Reasoning with Latent Thoughts: On the Power of Looped Transformers.* ICLR 2025.
 **Presenters:** Emma Deering & Jamie Anderson
 **Video presentation:** [ADD LINK]
-**Interactive demo:** [ADD LINK]
+**Interactive demo:** (https://ecdeer.github.io/GenAI_Final_Project/interactive-site/)
 
 **The problem:**
 
@@ -115,10 +115,12 @@ Since this paper came out, researchers have mostly worked on fixing the fixed-lo
 
 **Interactive component:**
 
-[ADD: what it is, the link, 2–3 things to try, and what it shows.]
+(https://ecdeer.github.io/GenAI_Final_Project/interactive-site/)
+
+Try this site to learn first-hand how looped transformers work and how the paper tests them. You can change the number of layers and loops, guess how looped models compare to standard models on the paper's real results, and see why reusing the same layers can still help a model reason.
 
 
-**References:**
+**References in README:**
 
 1. Saunshi, N., Dikkala, N., Li, Z., Kumar, S., & Reddi, S. J. (2025). Reasoning with Latent Thoughts: On the Power of Looped Transformers. *International Conference on Learning Representations (ICLR).* https://proceedings.iclr.cc/paper_files/paper/2025/hash/2676109d49d1eb26d6bc584a8f556305-Abstract-Conference.html
    This is the paper our project explains.
