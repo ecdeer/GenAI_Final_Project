@@ -7,7 +7,7 @@
 
 **The problem:**
 
-In the past, in the development of AI, better meant bigger. Scaling was mostly written in terms of parameter count. Therefore, more weights was treated as the main determiner of capability and power. The way to make AI models smarter and better was to add more parameters. However, parameters have two roles in a transformer, they can store knowledge a they allow the model to reason. In a standard transformer, each layer in a sequential step, and every new step has a new set of weights. So, adding depth to the model means adding size. However, the paper argues that you can build depth without adding size by reusing preexisting layers. By utilizing a looped model, data travels through repeated existing layers, so that the model has depth but a smaller size. 
+In the past, in the development of AI, better meant bigger. Scaling was mostly written in terms of parameter count. Therefore, more weights was treated as the main determiner of capability and power. The way to make AI models smarter and better was to add more parameters. However, parameters have two roles in a transformer, they can store knowledge and they allow the model to reason. In a standard transformer, each layer in a sequential step, and every new step has a new set of weights. So, adding depth to the model means adding size. However, the paper argues that you can build depth without adding size by reusing preexisting layers. By utilizing a looped model, data travels through repeated existing layers, so that the model has depth but a smaller size. 
 
 **Earlier Approaches:**
 
