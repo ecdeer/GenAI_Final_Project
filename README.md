@@ -6,7 +6,7 @@ This README is a guide to the paper *Reasoning with Latent Thoughts: On the Powe
 
 **Presenters:** Emma Deering & Jamie Anderson
 
-**Video presentation:** [ADD LINK]
+**Video presentation:** (https://youtu.be/kwtkakh2YYA)
 
 **Interactive demo:** (https://ecdeer.github.io/GenAI_Final_Project/interactive-site/)
 
